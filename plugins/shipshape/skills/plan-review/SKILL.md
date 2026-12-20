@@ -54,9 +54,10 @@ Spawn both in one message so they run in parallel, each a `general-purpose` agen
 | A | 1, 2, 3, 4, 5 |
 | B | 6, 7, 8, 9, 10 |
 
-One agent spread over all ten methods goes shallow. Fill `{{PLAN}}`, `{{REPO}}`, `{{REF}}`,
-`{{ACTORS}}` and `{{METHODS}}`, write each filled prompt to a scratch file, check `grep -c '{{'` is 0,
-and give the agent one line: read that file in full and follow it.
+One agent spread over all ten methods goes shallow. Fill `{{PLAN}}`, `{{REPO}}`,
+`{{REF}}`, `{{ACTORS}}` and `{{METHODS}}`, write each filled prompt to a scratch file,
+check `grep -c '{{'` is 0, and give the agent one line: read that file in full and follow
+it.
 
 Don't add the author's reasoning, the risks you already handled, or what you're unsure
 about. Those steer the attacker toward confirming them.
@@ -92,10 +93,10 @@ disposition before changing the plan:
 ## 5. Re-check
 
 Spawn one fresh agent with `recheck.md`, filling `{{PLAN}}`, `{{REPO}}`, `{{REF}}`,
-`{{ACTORS}}`, `{{ATTACKER}}` and `{{CHANGES}}`: each accepted finding in one line with the change you made. It attacks the
-new text, which has had no review at all. Fix what it finds and re-check again, up to
-three times. Without a `RE-CHECK CLEAN` line after three, stop and tell the user what's
-still open.
+`{{ACTORS}}`, `{{ATTACKER}}` and `{{CHANGES}}`: each accepted finding in one line with the
+change you made. It attacks the new text, which has had no review at all. Fix what it
+finds and re-check again, up to three times. Without a `RE-CHECK CLEAN` line after three,
+stop and tell the user what's still open.
 
 Skip the re-check only when no finding was accepted.
 

@@ -92,8 +92,9 @@ the log query, its location, and a control query for something known to be used.
 
 ## Plan review
 
-For `plan-review`'s attackers, read from the working tree: what else can touch the same rows or provider objects
-while a planned flow runs, and the limits a request lives under. Name the files.
+For `plan-review`'s attackers, read from the working tree: what else can touch the same
+rows or provider objects while a planned flow runs, and the limits a request lives under.
+Name the files.
 
 <!-- Example:
 - Concurrent actors: the billing worker (`app/workers/billing.py`, commits before it
