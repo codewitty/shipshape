@@ -38,6 +38,7 @@ door picks it up from its description. Or name one:
 | Skill | What it does |
 |---|---|
 | `/shipshape:front-door <task>` | Classify, size, checklist, then run the matching workflow |
+| `/shipshape:plan-review` | Two parallel attackers try to break a plan before you review it, then a re-check |
 | `/shipshape:review-lanes` | Parallel focused review of the current branch, fixes, re-check |
 | `/shipshape:review-to-pr` | `review-lanes`, close-out, PR, then the review-bot loop |
 | `/shipshape:pr-review-loop` | Work an open PR's review threads until sign-off |
@@ -60,6 +61,7 @@ The skills are generic. What differs between projects goes in one file,
 - how to prove a change on the running app, and what counts as doc-only
 - which of your own skills handle features, bugs and investigations
 - your auth and tenant model, for the security reviewer
+- workers, webhooks and limits that run alongside a planned flow, for the plan attackers
 - patterns the cleanup reviewer must never remove (required audit calls, for example)
 - where callers live, including clients that update on their own schedule
 - deploy order, where database constraints live, how to check prod usage

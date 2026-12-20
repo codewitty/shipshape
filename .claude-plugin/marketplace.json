@@ -9,7 +9,7 @@
     {
       "name": "shipshape",
       "source": "./plugins/shipshape",
-      "description": "front-door, review-lanes, cleanup-review, review-to-pr, pr-review-loop and init-profile."
+      "description": "front-door, plan-review, review-lanes, cleanup-review, review-to-pr, pr-review-loop and init-profile."
     }
   ]
 }
