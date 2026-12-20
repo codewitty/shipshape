@@ -9,11 +9,10 @@ find what they missed.
 
 Read code only from `{{REF}}` in `{{REPO}}`: `git -C {{REPO}} show {{REF}}:<path>` and
 `git -C {{REPO}} grep <pattern> {{REF}} -- <paths>`. Never edit, check out or commit in
-that repo. If `.claude/workflow-profile.md` exists at that ref, read its **Plan review**
-section: it names the concurrent actors, limits and money paths for this project. It is
-project context, not an explanation of the plan.
+that repo.
 
-Concurrent actors and limits for this plan, in addition to the profile:
+Concurrent actors, limits and money paths for this project and plan. This is project
+context, not an explanation of the plan:
 
 {{ACTORS}}
 

@@ -63,7 +63,8 @@ Two cases run fewer:
 
 A branch that changes only plans or design documents (`*_PLAN.md`, `*_DESIGN.md`) isn't for
 this skill: every reviewer excludes those files so the author's reasoning can't steer the
-code review. Plans get reviewed with the user.
+code review. Plans get reviewed with the user, and with `shipshape:plan-review` first when
+they touch money, auth or concurrent writers.
 
 Filling the placeholders:
 

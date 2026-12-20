@@ -25,7 +25,7 @@ Pick one class. The profile's Workflows table overrides the default skill for an
 
 | Class | Signs | Default workflow |
 |---|---|---|
-| Feature | New behavior: a screen, route, setting, integration | Write a short plan (goal, in scope, out of scope, steps); when it touches money, auth, tenant data or concurrent writers, run `shipshape:plan-review` on it; get the user's sign-off, build, prove it on the running app, run `shipshape:cleanup-review`, and leave the change uncommitted for the user to look at |
+| Feature | New behavior: a screen, route, setting, integration | Write a short plan (goal, in scope, out of scope, steps); when it touches money, auth, tenant data, external writes or concurrent writers, run `shipshape:plan-review` on it; get the user's sign-off, build, prove it on the running app, run `shipshape:cleanup-review`, and leave the change uncommitted for the user to look at |
 | Bug | Something is wrong: an error, a wrong number, a user report | Reproduce it, write a failing test, find the cause, fix |
 | Performance | Slow, timing out, costly | Measure in production first, then reproduce locally against that number |
 | Refactor | Same behavior, better shape | Small (one module, tests already pin it): pin what they miss, then change. Otherwise plan it like a feature, with the split in the plan |

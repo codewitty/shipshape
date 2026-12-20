@@ -1,6 +1,6 @@
 ---
 name: plan-review
-description: Attack an implementation plan before the user reviews it, with two parallel fresh-context reviewers who try to break it (error injection, contradictions, loops, budgets, money lifecycle, mid-flow changes, stale ORM reads, external writes against rollback, field values per status, downstream screens), then triage, fix the plan and re-check the fixes. Use before handing a plan for sign-off, after each round of the user's review findings, or when someone says "plan review", "attack the plan", "pre-review this plan" or "stress-test the plan". Not for code on a branch; that's review-lanes.
+description: Attack an implementation plan before the user reviews it, with two parallel fresh-context reviewers who try to break it (error injection, contradictions, loops, budgets, money lifecycle, mid-flow changes, stale ORM reads, external writes against rollback, field values per status, downstream screens), then triage, fix the plan and re-check the fixes. Use before handing a plan for sign-off, after each round of the user's review findings, or when someone says "plan review", "attack the plan" or "pre-review this plan". Not for code on a branch; that's review-lanes.
 ---
 
 # Plan review
@@ -18,8 +18,8 @@ reviewer found the cause and stopped before tracing it to the money. That trace 
 rule in the brief.
 
 The prompts live in `${CLAUDE_PLUGIN_ROOT}/skills/plan-review/`: `attacker.md` and
-`recheck.md`. Each reads the repo's `.claude/workflow-profile.md` **Plan review** section
-itself when it exists.
+`recheck.md`. You fill both from the repo's `.claude/workflow-profile.md` **Plan review**
+section, read from the working tree, since a profile may never have been committed.
 
 ## When
 
@@ -31,14 +31,18 @@ itself when it exists.
 
 ## 1. Set up
 
-- **The plan body only.** Copy the plan to a scratch file outside the repo, cut at the
-  first review log or response section. Reviewers who read earlier reviews anchor on
-  them.
-- **The ref.** The code the plan will build on, usually `origin/<default>`. Fetch first.
-- **Actors.** Everything that can touch the same rows or the same provider objects while
-  the plan's flow runs: background workers, webhooks, reconcilers, other routes and
-  pages, admins, a second tab. Name the files. Add plan-specific ones to the profile's
-  list in `{{ACTORS}}`.
+- **`{{PLAN}}`**: the plan body only. Copy the plan to a scratch file outside the repo,
+  cut at the first review log or response section, and pass that path. Reviewers who
+  read earlier reviews anchor on them.
+- **`{{REPO}}`**: a checkout of the repo the plan will change. Any checkout works,
+  because the agents read only `{{REF}}`.
+- **`{{REF}}`**: the code the plan will build on, usually `origin/<default>`. Fetch first.
+- **`{{ACTORS}}`**: everything that can touch the same rows or provider objects while the
+  plan's flow runs: background workers, webhooks, reconcilers, other routes and pages,
+  admins, a second tab, with file paths, plus the request and database limits. Paste the
+  profile's Plan review section and add what's specific to this plan. With no profile
+  section, search the repo for workers, webhooks and scheduled jobs and list them.
+- **`{{ATTACKER}}`** (re-check only): the path to `attacker.md`.
 
 ## 2. Run two attackers
 
@@ -50,8 +54,8 @@ Spawn both in one message so they run in parallel, each a `general-purpose` agen
 | A | 1, 2, 3, 4, 5 |
 | B | 6, 7, 8, 9, 10 |
 
-One agent spread over all ten methods goes shallow. Fill `{{PLAN}}`, `{{REPO}}`, `{{REF}}`
-and `{{ACTORS}}`, write each filled prompt to a scratch file, check `grep -c '{{'` is 0,
+One agent spread over all ten methods goes shallow. Fill `{{PLAN}}`, `{{REPO}}`, `{{REF}}`,
+`{{ACTORS}}` and `{{METHODS}}`, write each filled prompt to a scratch file, check `grep -c '{{'` is 0,
 and give the agent one line: read that file in full and follow it.
 
 Don't add the author's reasoning, the risks you already handled, or what you're unsure
@@ -87,8 +91,8 @@ disposition before changing the plan:
 
 ## 5. Re-check
 
-Spawn one fresh agent with `recheck.md`, filling `{{PLAN}}`, `{{REPO}}`, `{{REF}}` and
-`{{CHANGES}}`: each accepted finding in one line with the change you made. It attacks the
+Spawn one fresh agent with `recheck.md`, filling `{{PLAN}}`, `{{REPO}}`, `{{REF}}`,
+`{{ACTORS}}`, `{{ATTACKER}}` and `{{CHANGES}}`: each accepted finding in one line with the change you made. It attacks the
 new text, which has had no review at all. Fix what it finds and re-check again, up to
 three times. Without a `RE-CHECK CLEAN` line after three, stop and tell the user what's
 still open.

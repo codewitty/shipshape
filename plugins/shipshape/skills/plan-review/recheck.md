@@ -4,8 +4,12 @@ hold and look for what the changes broke. You report; you do not edit files.
 
 The plan is `{{PLAN}}`. Read all of it. Do not read review logs or the author's
 responses. Read code only from `{{REF}}` in `{{REPO}}` with `git show` and `git grep`;
-never edit, check out or commit there. If `.claude/workflow-profile.md` exists at that
-ref, read its **Plan review** section.
+never edit, check out or commit there. The attack methods and the final-outcome trace are
+defined in `{{ATTACKER}}`; read it first.
+
+Concurrent actors, limits and money paths for this project and plan:
+
+{{ACTORS}}
 
 ## What the author claims to have changed
 
@@ -20,8 +24,8 @@ ref, read its **Plan review** section.
   agrees. A rule changed in one section and left alone in another is the most common way
   a fix round breaks a plan.
 - **Attack the new text.** Run error injection (method 1), loops and reachability
-  (method 3) and the final-outcome trace from the attacker brief on every sentence the
-  author added. New text has had no review at all.
+  (method 3) and the final-outcome trace from `{{ATTACKER}}` on every sentence the author
+  added. New text has had no review at all.
 - **Claims.** Every `file:line` or behavior claim the new text makes, checked at `{{REF}}`.
 
 ## Report

@@ -92,7 +92,7 @@ the log query, its location, and a control query for something known to be used.
 
 ## Plan review
 
-For `plan-review`'s attackers: what else can touch the same rows or provider objects
+For `plan-review`'s attackers, read from the working tree: what else can touch the same rows or provider objects
 while a planned flow runs, and the limits a request lives under. Name the files.
 
 <!-- Example:
@@ -106,7 +106,8 @@ while a planned flow runs, and the limits a request lives under. Name the files.
 - Money paths: purchase route, fulfillment, refunds, auto top-up.
 -->
 
-Default: the attackers search the repo for workers, webhooks and scheduled jobs.
+Default: whoever runs `plan-review` searches the repo for workers, webhooks and scheduled
+jobs and lists them for the attackers.
 
 ## GitHub
 

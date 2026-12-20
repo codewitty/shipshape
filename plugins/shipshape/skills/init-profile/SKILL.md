@@ -1,6 +1,6 @@
 ---
 name: init-profile
-description: Draft this repo's .claude/workflow-profile.md, the file the ship skills read for project specifics (test commands, how to verify on the running app, auth and tenant model, never-flag rules, where callers live, deploy order, database constraints, prod usage checks, GitHub conventions). Use when someone says "set up the workflow profile", "init profile", or after a ship skill suggests it.
+description: Draft this repo's .claude/workflow-profile.md, the file the ship skills read for project specifics (test commands, how to verify on the running app, auth and tenant model, never-flag rules, where callers live, deploy order, database constraints, prod usage checks, plan-review actors and limits, GitHub conventions). Use when someone says "set up the workflow profile", "init profile", or after a ship skill suggests it.
 ---
 
 # Init profile
