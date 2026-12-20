@@ -90,6 +90,24 @@ can check that any value the change writes will be accepted.
 How to check whether production still calls a route, job or setting before deleting it:
 the log query, its location, and a control query for something known to be used.
 
+## Plan review
+
+For `plan-review`'s attackers: what else can touch the same rows or provider objects
+while a planned flow runs, and the limits a request lives under. Name the files.
+
+<!-- Example:
+- Concurrent actors: the billing worker (`app/workers/billing.py`, commits before it
+  charges), the payment webhook (`app/routes/webhooks.py`), the nightly reconciler,
+  admin overrides, a second browser tab.
+- Limits: request timeout 30 s; database lock_timeout 2 s, statement timeout 2 s,
+  idle-in-transaction 30 s; payment SDK default timeout 80 s.
+- Sessions: autoflush off, expire_on_commit off (a locking query can return a stale
+  object).
+- Money paths: purchase route, fulfillment, refunds, auto top-up.
+-->
+
+Default: the attackers search the repo for workers, webhooks and scheduled jobs.
+
 ## GitHub
 
 The `gh` account with repo access, any PR conventions (title style, attribution line),

@@ -25,13 +25,13 @@ Pick one class. The profile's Workflows table overrides the default skill for an
 
 | Class | Signs | Default workflow |
 |---|---|---|
-| Feature | New behavior: a screen, route, setting, integration | Write a short plan (goal, in scope, out of scope, steps), get the user's sign-off, build, prove it on the running app, run `shipshape:cleanup-review`, and leave the change uncommitted for the user to look at |
+| Feature | New behavior: a screen, route, setting, integration | Write a short plan (goal, in scope, out of scope, steps); when it touches money, auth, tenant data or concurrent writers, run `shipshape:plan-review` on it; get the user's sign-off, build, prove it on the running app, run `shipshape:cleanup-review`, and leave the change uncommitted for the user to look at |
 | Bug | Something is wrong: an error, a wrong number, a user report | Reproduce it, write a failing test, find the cause, fix |
 | Performance | Slow, timing out, costly | Measure in production first, then reproduce locally against that number |
 | Refactor | Same behavior, better shape | Small (one module, tests already pin it): pin what they miss, then change. Otherwise plan it like a feature, with the split in the plan |
 | Investigation | "Why did", "check prod", a number that looks off | Read logs and data until the cause is known. No code yet |
 | Review | A branch or PR that already exists | Review and fix, no PR yet: `shipshape:review-lanes`. Should end as a PR ("review it and open a PR"): `shipshape:review-to-pr`. An open PR's threads: `shipshape:pr-review-loop` |
-| Plan to stress-test | A design or plan, no code yet, including a branch that only changes plan documents | Question the user one decision at a time, each with your recommended answer |
+| Plan to stress-test | A design or plan, no code yet, including a branch that only changes plan documents | Question the user one decision at a time, each with your recommended answer. To find what breaks rather than what to decide: `shipshape:plan-review` |
 | Docs or skills only | Text, no code, scripts or migrations | Edit, then `shipshape:review-to-pr` under its doc-only rules |
 
 An investigation that ends in a code change becomes a bug. A bug whose fix needs new
