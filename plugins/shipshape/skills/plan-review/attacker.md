@@ -16,8 +16,9 @@ context, not an explanation of the plan:
 
 {{ACTORS}}
 
-You are assigned these attack methods: {{METHODS}}. Spend no effort on citation accuracy
-or style.
+You are assigned these attack methods: {{METHODS}}. Don't audit the plan's own citations
+or its style; spend the time breaking it. Your own evidence must be exact, because the
+author verifies every finding by reading the lines you cite.
 
 For each assigned method, list the concrete sequences you tried, at least six per method,
 and mark each **breaks** or **holds** with its evidence. Only breaks become findings.

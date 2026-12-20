@@ -40,7 +40,8 @@ section, read from the working tree, since a profile may never have been committ
 - **`{{ACTORS}}`**: everything that can touch the same rows or provider objects while the
   plan's flow runs: background workers, webhooks, reconcilers, other routes and pages,
   admins, a second tab, with file paths, plus the request and database limits. Paste the
-  profile's Plan review section and add what's specific to this plan. With no profile
+  content of the repo's Plan review section, leaving out the template's guidance text and
+  any commented example, and add what's specific to this plan. With no profile
   section, search the repo for workers, webhooks and scheduled jobs and list them.
 - **`{{ATTACKER}}`** (re-check only): the path to `attacker.md`.
 
@@ -92,7 +93,9 @@ disposition before changing the plan:
 
 ## 5. Re-check
 
-Spawn one fresh agent with `recheck.md`, filling `{{PLAN}}`, `{{REPO}}`, `{{REF}}`,
+First regenerate the `{{PLAN}}` scratch copy from the edited plan, so the re-check reads
+the fixed text. Then spawn one fresh agent with `recheck.md`, filling `{{PLAN}}`,
+`{{REPO}}`, `{{REF}}`,
 `{{ACTORS}}`, `{{ATTACKER}}` and `{{CHANGES}}`: each accepted finding in one line with the
 change you made. It attacks the new text, which has had no review at all. Fix what it
 finds and re-check again, up to three times. Without a `RE-CHECK CLEAN` line after three,
