@@ -13,7 +13,7 @@ outside scope.
 | Re-check prompt tells the agent to use the attacker brief's methods but never gives it the brief | contract, cleanup | Accepted: `{{ATTACKER}}` placeholder |
 | Template default says attackers search the repo; the brief never does | contract, cleanup | Accepted: the runner searches and lists actors |
 | Attackers read the profile at the ref, so an uncommitted profile is invisible | contract | Accepted: profile section pasted into `{{ACTORS}}` from the working tree |
-| `{{PLAN}}` and `{{REPO}}` undefined | contract | Accepted: every placeholder defined in step 1 |
+| `{{PLAN}}` and `{{REPO}}` undefined | contract | Accepted: step 1 defines `{{PLAN}}`, `{{REPO}}`, `{{REF}}`, `{{ACTORS}}` and `{{ATTACKER}}`; `{{METHODS}}` is in the step 2 table and `{{CHANGES}}` in step 5 |
 | review-lanes says plans are reviewed only with the user; front-door trigger lacks external writes; "stress-test the plan" trigger collides with front-door's plan class | contract | Accepted |
 | init-profile description omits the new section | cleanup | Accepted |
 
